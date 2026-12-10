@@ -1,0 +1,2 @@
+# instalai
+Aplicativo InstalAI

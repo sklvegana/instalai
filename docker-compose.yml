@@ -1,0 +1,56 @@
+# InstalAI - painel + proxy HTTPS (Caddy). Gerado para ser usado pelo instalar.sh; os valores vêm do arquivo .env
+# (DOMINIO, URL_PUBLICA, VERSAO, portas) e do painel.env (chaves e senha do administrador, modo 600).
+name: instalai
+
+services:
+  painel:
+    image: instalai/painel:${VERSAO:?rode o instalar.sh}
+    # A imagem vem do pacote baixado pelo instalar.sh (docker load), nunca de um registro
+    pull_policy: never
+    env_file: ./painel.env
+    environment:
+      # Só o proxy abaixo é confiável para os cabeçalhos X-Forwarded-*
+      TRUSTED_PROXIES: 172.31.70.10
+      PUBLIC_URL: ${URL_PUBLICA}
+    volumes:
+      - painel-dados:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      interna:
+        ipv4_address: 172.31.70.20
+    restart: unless-stopped
+
+  proxy:
+    image: caddy:2-alpine
+    depends_on: [painel]
+    ports:
+      - "${PORTA_HTTP:-80}:80"
+      - "${PORTA_HTTPS:-443}:443"
+    environment:
+      DOMINIO: ${DOMINIO}
+      EMAIL_ACME: ${EMAIL_ACME:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certificados:/certs:ro
+      - caddy-dados:/data
+      - caddy-config:/config
+    networks:
+      interna:
+        ipv4_address: 172.31.70.10
+    restart: unless-stopped
+
+networks:
+  interna:
+    ipam:
+      config:
+        - subnet: 172.31.70.0/24
+
+volumes:
+  painel-dados:
+  caddy-dados:
+  caddy-config:

@@ -54,9 +54,26 @@ site.
 
 ## 3. Instalar o aplicativo nas máquinas
 
-O aplicativo é entregue com o nome, as cores e o logo da sua empresa, já apontando para o seu painel. No teste, envie
-pelo [contato](https://cybercon.com.br/contato) o domínio do painel e o logo. Você recebe o instalador para
-distribuir por GPO, Intune ou manualmente.
+No painel, abra **Distribuição → Baixar o app**:
+
+1. Personalize o nome, as cores, o logo e os textos. Clique em **Salvar**.
+2. Clique em **Baixar pacote (.zip)**. O pacote traz:
+   - o instalador;
+   - o `instalai.json`, com o endereço do seu painel e as chaves de acesso;
+   - um LEIA-ME.
+3. Instale nas máquinas, como administrador, com os dois arquivos na mesma pasta:
+
+   ```
+   InstalAI-Setup-<versão>.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+   ```
+
+   Serve para GPO, Intune ou script. Se o `instalai.json` estiver em outra pasta, use `/CONFIG=\\servidor\pasta\instalai.json`.
+
+O `instalai.json` contém as chaves de acesso ao painel. Guarde o pacote só em locais da TI.
+
+Para instalar programas, o serviço do app só aceita pacotes assinados pela **chave de publicação da sua TI**, informada
+na mesma tela. Assim, nem quem invadir o painel consegue mandar um programa para as máquinas. Para criar a chave, fale
+com a gente pelo [contato](https://cybercon.com.br/contato).
 
 ## Atualizar
 

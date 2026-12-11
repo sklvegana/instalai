@@ -54,7 +54,21 @@ site.
 
 ## 3. Instalar o aplicativo nas máquinas
 
-No painel, abra **Distribuição → Baixar o app**:
+### Primeiro: a chave da TI (uma vez)
+
+Cada empresa tem a sua chave de publicação. O serviço do app só instala pacotes assinados por ela. Assim, nem quem
+invadir o painel consegue mandar um programa para as máquinas.
+
+1. No painel, abra **Distribuição → Baixar o app** e clique em **Baixar o Gerador**.
+2. No computador da TI, abra o Gerador de Pacote e clique em **Conectar ao painel**.
+3. Informe o endereço do painel e entre como administrador.
+4. Escolha uma senha. O Gerador cria a chave nesse computador, cifrada com a senha, e envia ao painel só a parte pública.
+
+Guarde a senha num cofre de senhas e faça cópia do arquivo `%USERPROFILE%\.publicacao-appstore\*.chave`.
+
+### Depois: o app
+
+Na mesma tela **Baixar o app**:
 
 1. Personalize o nome, as cores, o logo e os textos. Clique em **Salvar**.
 2. Clique em **Baixar pacote (.zip)**. O pacote traz:
@@ -69,11 +83,11 @@ No painel, abra **Distribuição → Baixar o app**:
 
    Serve para GPO, Intune ou script. Se o `instalai.json` estiver em outra pasta, use `/CONFIG=\\servidor\pasta\instalai.json`.
 
-O `instalai.json` contém as chaves de acesso ao painel. Guarde o pacote só em locais da TI.
+O `instalai.json` contém as chaves de acesso ao painel. Guarde o pacote só em locais da TI. Baixe o pacote **depois**
+de criar a chave da TI, porque as máquinas recebem a chave na instalação.
 
-Para instalar programas, o serviço do app só aceita pacotes assinados pela **chave de publicação da sua TI**, informada
-na mesma tela. Assim, nem quem invadir o painel consegue mandar um programa para as máquinas. Para criar a chave, fale
-com a gente pelo [contato](https://cybercon.com.br/contato).
+Para criar um pacote (.msi, .exe ou .zip), use o Gerador de Pacote. Ele assina o pacote e envia ao painel. Depois é
+só liberar o pacote para os grupos em **Aplicativos**.
 
 ## Atualizar
 
